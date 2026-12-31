@@ -47,15 +47,33 @@ const char *texteRisque(Risque a)
     return "Inconnu";
 }
 
+void afficherEquipement(Equipement *e)
+{
+    printf("%d | %s | %s | %s | %s | %s\n", e->id, e->nom, e->ip, 
+        texteTypeEquipement(e->type), texteEtat(e->etat), texteRisque(e->risque));
+}
+
+void afficherParc(Equipement *t, int n)
+{
+    int i;
+    for(i = 0; i < n; i++)
+        afficherEquipement(&t[i]);
+
+}
 
 
 int main()
 {
-    Equipement e1 = {1, "PC_Admin", "192.168.1.10", PC, ACTIF, FAIBLE};
-    printf("%d | %s | %s | %s | %s | %s\n", e1.id, e1.nom, e1.ip,
-         texteTypeEquipement(e1.type), texteEtat(e1.etat), texteRisque(e1.risque));
-    Equipement e2 = {5, "Serveur_BDD", "192.168.1.30", SERVEUR, INACTIF, ELEVE};
-    printf("%d | %s | %s | %s | %s | %s\n", e2.id, e2.nom, e2.ip,
-         texteTypeEquipement(e2.type), texteEtat(e2.etat), texteRisque(e2.risque));
+    Equipement parc[6] = {
+        {1, "PC_Admin", "192.168.1.10", PC, ACTIF, FAIBLE},
+        {2, "Serveur_Web", "192.168.1.20", SERVEUR, ACTIF, MOYEN},
+        {3, "Routeur_01", "192.168.1.1", ROUTEUR, ACTIF, FAIBLE},
+        {4, "PC_Invite", "192.168.1.10", PC, INACTIF, ELEVE},
+        {5, "Serveur_BDD", "192.168.1.30", SERVEUR, INACTIF, ELEVE},
+        {6, "Switch_01", "192.168.1.2", SWITCH, ACTIF, FAIBLE}
+    };
+    int n = 6;
+
+    afficherParc(parc, n);
     return 0;
 }
