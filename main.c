@@ -75,6 +75,16 @@ void calculerActivite(Equipement *parc, int n, int *nbActifs, int *nbInactifs)
     }
 }
 
+void afficherInactifs (Equipement *parc, int n)
+{
+    int i;
+    for (i = 0; i < n; i++)
+    {
+        if (parc[i].etat == INACTIF)
+            afficherEquipement(&parc[i]);
+    }
+}
+
 
 int main()
 {
@@ -93,5 +103,7 @@ int main()
     int nbInactifs;
     calculerActivite(parc, n, &nbActifs, &nbInactifs);
     printf("Actifs : %d | Inactifs : %d\n", nbActifs, nbInactifs);
+    printf("Equipements inactifs : \n");
+    afficherInactifs(parc, n);
     return 0;
 }
