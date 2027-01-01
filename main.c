@@ -118,6 +118,16 @@ int doublonsIP(Equipement *parc, int n)
     return compteurDoublons;
 }
 
+void bilanSecurite(int n, int nbActifs, int nbInactifs, int nbDoublons, int nbRisqueEleve)
+{
+    printf("==== Bilan de securite ====\n");
+    printf("Nombre total d'equipements : %d\n", n);
+    printf("Equipements actifs : %d\n", nbActifs);
+    printf("Equipements inactifs : %d\n", nbInactifs);
+    printf("Adresses IP dupliquees : %d\n", nbDoublons);
+    printf("Equipements a risque eleve : %d\n", nbRisqueEleve);
+}
+
 int main()
 {
     Equipement parc[6] = {
@@ -143,5 +153,6 @@ int main()
     printf("Adresses IP dupliquees :\n");
     int nbDoublons = doublonsIP(parc, n);
     printf("Nombre de doublons IP : %d\n", nbDoublons);
+    bilanSecurite(n, nbActifs, nbInactifs, nbDoublons, nbRisqueEleve);
     return 0;
 }
