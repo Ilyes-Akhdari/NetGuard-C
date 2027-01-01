@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 typedef enum { PC, SERVEUR, ROUTEUR, SWITCH } TypeEquipement;
 typedef enum { ACTIF, INACTIF } Etat;
@@ -100,6 +101,23 @@ int afficherRisqueEleve(Equipement *parc, int n)
     return compteurEleve;
 }
 
+int doublonsIP(Equipement *parc, int n)
+{
+    int compteurDoublons = 0;
+    int i;
+    int j;
+    for (i = 0; i < n; i++)
+        for (j = i + 1; j < n; j++)
+            if (strcmp(parc[i].ip, parc[j].ip) == 0)
+            {
+                printf("Doublon d'IP : %s\n", parc[i].ip);
+                afficherEquipement(&parc[i]);
+                afficherEquipement(&parc[j]);
+                compteurDoublons++;
+            }
+    return compteurDoublons;
+}
+
 int main()
 {
     Equipement parc[6] = {
@@ -122,5 +140,8 @@ int main()
     printf("Equipements a risque eleve :\n");
     int nbRisqueEleve = afficherRisqueEleve(parc, n);
     printf("Nombre d'equipements a risque eleve : %d\n", nbRisqueEleve);
+    printf("Adresses IP dupliquees :\n");
+    int nbDoublons = doublonsIP(parc, n);
+    printf("Nombre de doublons IP : %d\n", nbDoublons);
     return 0;
 }
