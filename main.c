@@ -85,6 +85,20 @@ void afficherInactifs (Equipement *parc, int n)
     }
 }
 
+int afficherRisqueEleve(Equipement *parc, int n)
+{
+    int compteurEleve = 0;
+    int i;
+    for (i = 0; i < n; i++)
+    {
+        if (parc[i].risque == ELEVE)
+        {
+            afficherEquipement(&parc[i]);
+            compteurEleve++;
+        }
+    }
+    return compteurEleve;
+}
 
 int main()
 {
@@ -103,7 +117,10 @@ int main()
     int nbInactifs;
     calculerActivite(parc, n, &nbActifs, &nbInactifs);
     printf("Actifs : %d | Inactifs : %d\n", nbActifs, nbInactifs);
-    printf("Equipements inactifs : \n");
+    printf("Equipements inactifs :\n");
     afficherInactifs(parc, n);
+    printf("Equipements a risque eleve :\n");
+    int nbRisqueEleve = afficherRisqueEleve(parc, n);
+    printf("Nombre d'equipements a risque eleve : %d\n", nbRisqueEleve);
     return 0;
 }
